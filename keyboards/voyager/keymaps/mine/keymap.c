@@ -14,6 +14,11 @@ enum custom_keycodes {
     NO_RSPC,
     SE_LSPO,
     SE_RSPC,
+    // ALT layer (hold the left thumb's Enter key) in the Swedish layer: the
+    // English punctuation that å/ä/ö replace, without switching layer.
+    EN_EQL,  // =  (Shift: +)
+    EN_SCLN, // ;  (Shift: :)
+    EN_QUOT, // '  (Shift: ")
 };
 
 enum tap_dance_codes {
@@ -81,7 +86,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                                     KC_ENTER, KC_TRANSPARENT,                                       KC_DELETE,      KC_TRANSPARENT
   ),
   [LAYER_OS] = LAYOUT_voyager(
-    LGUI(KC_ESCAPE),LGUI(KC_1),     LGUI(KC_2),     LGUI(KC_3),     LGUI(KC_4),     LGUI(KC_5),                                     LGUI(KC_6),     LGUI(KC_7),     LGUI(KC_8),     SE_LPRN,        SE_RPRN,        SE_EQL,
+    SE_SECT,        LGUI(KC_1),     LGUI(KC_2),     LGUI(KC_3),     LGUI(KC_4),     LGUI(KC_5),                                     LGUI(KC_6),     LGUI(KC_7),     LGUI(KC_8),     SE_LPRN,        SE_RPRN,        SE_EQL,
     LGUI(KC_TAB),   LCTL(KC_Q),     LGUI(KC_W),     LGUI(KC_E),     LGUI(KC_R),     LGUI(KC_T),                                     LGUI(KC_Y),     LGUI(KC_U),     LGUI(KC_I),     LGUI(KC_O),     SE_LBRC,        SE_RBRC,
     KC_LSFT,        LCTL(KC_A),     LCTL(KC_S),     LGUI(KC_D),     LGUI(KC_F),     LGUI(KC_G),                                     LGUI(KC_H),     LGUI(KC_J),     LGUI(KC_K),     LGUI(KC_L),     SE_LCBR ,       SE_RCBR,
     KC_NO,          LCTL(KC_Z),     LCTL(KC_X),     LCTL(KC_C),     LCTL(KC_V),     LCTL(KC_B),                                     LCTL(KC_N),     LCTL(KC_M),     KC_TRANSPARENT, SE_COLN,        SE_PIPE ,       SE_BSLS,
@@ -89,8 +94,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
   [LAYER_ALT] = LAYOUT_voyager(
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, LCTL(LALT(KC_DELETE)),
-    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,
-    KC_LSFT,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,
+    KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, EN_EQL,
+    KC_LSFT,        KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, EN_SCLN,        EN_QUOT,
     KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,                                 KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT, KC_TRANSPARENT,
                                                                     KC_TRANSPARENT, KC_LCTL,                                        KC_TRANSPARENT, KC_ENTER
   ),
@@ -131,11 +136,52 @@ const uint8_t PROGMEM ledmap[][RGB_MATRIX_LED_COUNT][3] = {
         {0,0,0}, {255,0,0},
 
         {0,0,255}, {0,0,255}, {0,0,255}, {0,0,255}, {0,0,255}, {0,0,0},
-        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
-        {74,255,255}, {74,255,255}, {74,255,255}, {74,255,255}, {0,0,0}, {0,0,0},
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {21,255,255},
+        {74,255,255}, {74,255,255}, {74,255,255}, {74,255,255}, {21,255,255}, {21,255,255},
         {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
         {0,0,0}, {169,255,255} },
 
+    // CTL (hold left thumb, right key): Ctrl is held; brackets, Enter, Delete.
+    [LAYER_CTL] = {
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
+        {0,0,120}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
+        {74,255,255}, {0,0,120},
+
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {169,255,255}, {169,255,255},
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {169,255,255}, {169,255,255},
+        {0,245,245}, {0,0,0} },
+    // OS (hold bottom-left): § orange; brackets blue, ( ) = : | \\ cyan; Ctrl shortcuts pink.
+    // The Super+key combos are left dark: sway's $mod is Alt, so nothing uses them.
+    [LAYER_OS] = {
+        {21,255,255}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
+        {0,0,0}, {218,218,204}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
+        {0,0,120}, {218,218,204}, {218,218,204}, {0,0,0}, {0,0,0}, {0,0,0},
+        {0,0,120}, {218,218,204}, {218,218,204}, {218,218,204}, {218,218,204}, {218,218,204},
+        {0,0,0}, {0,0,0},
+
+        {0,0,0}, {0,0,0}, {0,0,0}, {169,255,255}, {169,255,255}, {131,255,255},
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {169,255,255}, {169,255,255},
+        {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {169,255,255}, {169,255,255},
+        {218,218,204}, {218,218,204}, {0,0,0}, {131,255,255}, {131,255,255}, {131,255,255},
+        {0,0,0}, {0,0,0} },
+    // FN (hold Z): F-keys light blue, digits green, operators yellow, symbols cyan,
+    // brackets blue, Esc/Backspace/Delete red, held keys dim.
+    [LAYER_FN] = {
+        {0,245,245}, {152,255,255}, {152,255,255}, {152,255,255}, {152,255,255}, {152,255,255},
+        {131,255,255}, {131,255,255}, {131,255,255}, {131,255,255}, {131,255,255}, {131,255,255},
+        {0,0,0}, {131,255,255}, {131,255,255}, {131,255,255}, {169,255,255}, {169,255,255},
+        {0,0,0}, {0,0,120}, {169,255,255}, {169,255,255}, {169,255,255}, {169,255,255},
+        {0,0,120}, {0,0,120},
+
+        {152,255,255}, {152,255,255}, {152,255,255}, {152,255,255}, {152,255,255}, {152,255,255},
+        {74,255,255}, {74,255,255}, {74,255,255}, {41,255,255}, {41,255,255}, {152,255,255},
+        {74,255,255}, {74,255,255}, {74,255,255}, {41,255,255}, {41,255,255}, {0,245,245},
+        {74,255,255}, {74,255,255}, {74,255,255}, {41,255,255}, {131,255,255}, {131,255,255},
+        {0,245,245}, {74,255,255} },
     [LAYER_SYS] = {
         {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
         {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0}, {0,0,0},
@@ -152,6 +198,9 @@ const uint8_t PROGMEM ledmap[][RGB_MATRIX_LED_COUNT][3] = {
     /* *INDENT-OFF* */
     // NOLINTEND
 };
+
+// å, ö, ä on the right half (row 2 col 6, row 3 cols 5-6).
+static const uint8_t se_indicator_leds[] = {37, 42, 43};
 
 void set_layer_color(int layer) {
     for (int i = 0; i < RGB_MATRIX_LED_COUNT; i++) {
@@ -177,7 +226,21 @@ bool rgb_matrix_indicators_user(void) {
     switch (biton32(layer_state)) {
         case LAYER_ALT:
         case LAYER_SYS:
+        case LAYER_CTL:
+        case LAYER_OS:
+        case LAYER_FN:
             set_layer_color(biton32(layer_state));
+            break;
+        case LAYER_SE:
+        case LAYER_SSHIFT:
+            // Swedish mode: mark å/ä/ö on top of whatever effect is running,
+            // rather than replacing the whole board like the held layers do.
+            if (rgb_matrix_get_flags() == LED_FLAG_NONE) rgb_matrix_set_color_all(0, 0, 0);
+            for (uint8_t i = 0; i < sizeof(se_indicator_leds); i++) {
+                RGB   rgb = hsv_to_rgb((HSV){21, 255, 255});
+                float f   = (float)rgb_matrix_config.hsv.v / UINT8_MAX;
+                rgb_matrix_set_color(se_indicator_leds[i], f * rgb.r, f * rgb.g, f * rgb.b);
+            }
             break;
         default:
             if (rgb_matrix_get_flags() == LED_FLAG_NONE) rgb_matrix_set_color_all(0, 0, 0);
@@ -186,8 +249,49 @@ bool rgb_matrix_indicators_user(void) {
     return false;
 }
 
-bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+// Set while EN_* keys have taken Alt away from a held left-thumb (ALT layer).
+static bool alt_suppressed = false;
+
+// = ; ' (or + : " with Shift) from the ALT layer. In the Swedish layer the
+// thumb is held for the punctuation, not for Alt, so Alt is released first and
+// stays released for the rest of the hold; elsewhere the key keeps behaving as
+// Alt+key, exactly as the transparent key did.
+static void send_english_punct(uint16_t keycode) {
+    const bool shifted = get_mods() & MOD_MASK_SHIFT;
+    uint16_t   out;
     switch (keycode) {
+        case EN_EQL:  out = shifted ? SE_PLUS : SE_EQL;  break;
+        case EN_SCLN: out = shifted ? SE_COLN : SE_SCLN; break;
+        default:      out = shifted ? SE_DQUO : SE_QUOT; break;
+    }
+    if (IS_LAYER_ON(LAYER_SE) && !alt_suppressed && (get_mods() & MOD_BIT(KC_LALT))) {
+        // Never let the host see a bare Alt press+release: Firefox and other
+        // GTK apps toggle their menu bar on one. A throwaway key first.
+        tap_code(KC_F24);
+        unregister_code(KC_LALT);
+        alt_suppressed = true;
+    }
+    // SE_* already carry the Shift they need; the held Shift would corrupt them.
+    const uint8_t mods = get_mods();
+    del_mods(MOD_MASK_SHIFT);
+    tap_code16(out);
+    set_mods(mods);
+}
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    // A different key later in the same hold gets its Alt back, so Alt+key
+    // combos still work after an EN_* key.
+    if (alt_suppressed && record->event.pressed && keycode != EN_EQL && keycode != EN_SCLN &&
+        keycode != EN_QUOT && IS_LAYER_ON(LAYER_ALT)) {
+        register_code(KC_LALT);
+        alt_suppressed = false;
+    }
+    switch (keycode) {
+        case EN_EQL:
+        case EN_SCLN:
+        case EN_QUOT:
+            if (record->event.pressed) send_english_punct(keycode);
+            return false;
         case RGB_SLD:
             if (record->event.pressed) {
                 rgblight_mode(1);
@@ -308,7 +412,11 @@ void dance_enter_reset(tap_dance_state_t *state, void *user_data) {
             unregister_code16(KC_ENTER);
             break;
         case SINGLE_HOLD:
-            unregister_code16(KC_LALT);
+            // EN_* may already have released Alt (see send_english_punct).
+            if (alt_suppressed)
+                alt_suppressed = false;
+            else
+                unregister_code16(KC_LALT);
             layer_off(LAYER_ALT);
             break;
         case DOUBLE_TAP:
