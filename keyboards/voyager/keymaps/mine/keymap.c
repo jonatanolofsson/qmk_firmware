@@ -14,8 +14,8 @@ enum custom_keycodes {
     NO_RSPC,
     SE_LSPO,
     SE_RSPC,
-    // ALT layer (hold the left thumb's Enter key) in the Swedish layer: the
-    // English punctuation that å/ä/ö replace, without switching layer.
+    // ALT layer (hold the left thumb's Enter key): = ; ' in either layer, so
+    // the English punctuation that å/ä/ö replace is reachable from Swedish.
     EN_EQL,  // =  (Shift: +)
     EN_SCLN, // ;  (Shift: :)
     EN_QUOT, // '  (Shift: ")
@@ -238,10 +238,10 @@ bool rgb_matrix_indicators_user(void) {
 // Set while EN_* keys have taken Alt away from a held left-thumb (ALT layer).
 static bool alt_suppressed = false;
 
-// = ; ' (or + : " with Shift) from the ALT layer. In the Swedish layer the
-// thumb is held for the punctuation, not for Alt, so Alt is released first and
-// stays released for the rest of the hold; elsewhere the key keeps behaving as
-// Alt+key, exactly as the transparent key did.
+// = ; ' (or + : " with Shift) from the ALT layer, in both the English and the
+// Swedish layer. The thumb is held for the punctuation, not for Alt, so Alt is
+// released first and stays released for the rest of the hold (Alt+= would hit
+// a sway binding instead).
 static void send_english_punct(uint16_t keycode) {
     const bool shifted = get_mods() & MOD_MASK_SHIFT;
     uint16_t   out;
@@ -250,7 +250,7 @@ static void send_english_punct(uint16_t keycode) {
         case EN_SCLN: out = shifted ? SE_COLN : SE_SCLN; break;
         default:      out = shifted ? SE_DQUO : SE_QUOT; break;
     }
-    if (IS_LAYER_ON(LAYER_SE) && !alt_suppressed && (get_mods() & MOD_BIT(KC_LALT))) {
+    if (!alt_suppressed && (get_mods() & MOD_BIT(KC_LALT))) {
         // Never let the host see a bare Alt press+release: Firefox and other
         // GTK apps toggle their menu bar on one. A throwaway key first.
         tap_code(KC_F24);
