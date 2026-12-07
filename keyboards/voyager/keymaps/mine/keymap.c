@@ -199,9 +199,6 @@ const uint8_t PROGMEM ledmap[][RGB_MATRIX_LED_COUNT][3] = {
     // NOLINTEND
 };
 
-// å, ö, ä on the right half (row 2 col 6, row 3 cols 5-6).
-static const uint8_t se_indicator_leds[] = {37, 42, 43};
-
 void set_layer_color(int layer) {
     for (int i = 0; i < RGB_MATRIX_LED_COUNT; i++) {
         HSV hsv = {
@@ -230,17 +227,6 @@ bool rgb_matrix_indicators_user(void) {
         case LAYER_OS:
         case LAYER_FN:
             set_layer_color(biton32(layer_state));
-            break;
-        case LAYER_SE:
-        case LAYER_SSHIFT:
-            // Swedish mode: mark å/ä/ö on top of whatever effect is running,
-            // rather than replacing the whole board like the held layers do.
-            if (rgb_matrix_get_flags() == LED_FLAG_NONE) rgb_matrix_set_color_all(0, 0, 0);
-            for (uint8_t i = 0; i < sizeof(se_indicator_leds); i++) {
-                RGB   rgb = hsv_to_rgb((HSV){21, 255, 255});
-                float f   = (float)rgb_matrix_config.hsv.v / UINT8_MAX;
-                rgb_matrix_set_color(se_indicator_leds[i], f * rgb.r, f * rgb.g, f * rgb.b);
-            }
             break;
         default:
             if (rgb_matrix_get_flags() == LED_FLAG_NONE) rgb_matrix_set_color_all(0, 0, 0);
